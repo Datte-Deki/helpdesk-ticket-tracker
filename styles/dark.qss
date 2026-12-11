@@ -1,0 +1,257 @@
+
+/* ===== BASE THEME ===== */
+
+QMainWindow, QDialog {
+    background-color: #101827;
+    color: #e8eef8;
+}
+
+QLabel {
+    color: #e8eef8;
+    font-family: "Segoe UI";
+    font-size: 11pt;
+}
+
+/* ===== MAIN PANELS ===== */
+
+QFrame#sidebarFrame {
+    background-color: #142338;
+    border: none;
+    border-radius: 8px;
+}
+
+QFrame#ticketsFrame,
+QFrame#detailsFrame {
+    background-color: #172338;
+    border: none;
+    border-radius: 8px;
+}
+
+QFrame#ticketsHeaderFrame,
+QFrame#detailsHeaderFrame {
+    background-color: #202c40;
+    border: none;
+    border-radius: 8px;
+}
+
+/* ===== INPUT FIELDS ===== */
+
+QLineEdit, QTextEdit, QComboBox {
+    background-color: #24354c;
+    color: #ffffff;
+    border: 1px solid #40536d;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 11pt;
+}
+
+QLineEdit:focus,
+QTextEdit:focus,
+QComboBox:focus {
+    border: 1px solid #3b82f6;
+}
+
+/* ===== BUTTONS ===== */
+
+QPushButton {
+    background-color: #24354c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 11pt;
+}
+
+QPushButton:hover {
+    background-color: #344b6b;
+}
+
+QPushButton#createTicketButton,
+QPushButton#submitTicketButton,
+QPushButton#updateStatusButton,
+QPushButton#ticketsButton {
+    background-color: #2563eb;
+}
+
+QPushButton#createTicketButton:hover,
+QPushButton#submitTicketButton:hover,
+QPushButton#updateStatusButton:hover,
+QPushButton#ticketsButton:hover {
+    background-color: #3b82f6;
+}
+
+
+/* ===== HEADINGS ===== */
+
+QLabel#appTitleLabel {
+    font-size: 16pt;
+    font-weight: bold;
+}
+
+QLabel#ticketsTitleLabel {
+    font-size: 22pt;
+    font-weight: bold;
+}
+
+QLabel#detailsTitleLabel {
+    font-size: 18pt;
+    font-weight: bold;
+}
+
+QLabel#newTicketTitleLabel {
+    font-size: 18pt;
+    font-weight: bold;
+}
+
+QLabel#statusHistoryLabel {
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+
+/* ===== TICKETS TABLE ===== */
+
+QTableWidget#ticketsTableWidget {
+    background-color: #1b2a3f;
+    alternate-background-color: #243650;
+    color: #e8eef8;
+    border: 1px solid #32455f;
+    border-radius: 8px;
+    gridline-color: #32455f;
+    selection-background-color: #2563eb;
+    selection-color: white;
+    font-size: 11pt;
+}
+
+QTableWidget#ticketsTableWidget::item {
+    padding: 6px;
+}
+
+QTableWidget#ticketsTableWidget QHeaderView::section {
+    background-color: #293c56;
+    color: #e8eef8;
+    border: none;
+    border-right: 1px solid #40536d;
+    border-bottom: 1px solid #40536d;
+    padding: 8px;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+QTableWidget#ticketsTableWidget QTableCornerButton::section {
+    background-color: #293c56;
+    border: none;
+}
+
+/* ===== TICKET HISTORY ===== */
+
+QListWidget#ticketHistoryList {
+    background-color: #1b2a3f;
+    color: #e8eef8;
+    border: 1px solid #32455f;
+    border-radius: 8px;
+    padding: 6px;
+    font-size: 10pt;
+}
+
+QListWidget#ticketHistoryList::item {
+    padding: 8px;
+}
+
+
+/* ===== TICKET DETAILS CONTENT ===== */
+
+QFrame#detailsContentFrame {
+    background-color: #202c40;
+    border: none;
+    border-radius: 8px;
+}
+
+
+
+/* ===== TABLE HEADER BACKGROUND ===== */
+
+QTableWidget#ticketsTableWidget QHeaderView {
+    background-color: #293c56;
+}
+
+
+/* ===== FILTERS PANEL ===== */
+
+QFrame#ticketFiltersFrame {
+    background-color: #202c40;
+    border: none;
+    border-radius: 8px;
+}
+
+
+/* ===== COMBOBOX ARROWS ===== */
+
+QComboBox {
+    padding-right: 34px;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 30px;
+    border: none;
+    background: transparent;
+}
+
+QComboBox::down-arrow {
+    image: url(assets/icons/chevron-down.svg);
+    width: 14px;
+    height: 14px;
+}
+
+
+/* ===== DISABLED UPDATE BUTTON ===== */
+
+QPushButton#updateStatusButton:disabled {
+    background-color: #35445a;
+    color: #8494aa;
+}
+
+
+/* ===== ACTIVITY HISTORY DIALOG ===== */
+
+QLabel#historyTitleLabel {
+    color: #ffffff;
+    font-size: 18pt;
+    font-weight: bold;
+}
+
+/* History table */
+
+QTableWidget#historyTableWidget {
+    background-color: #1b2a3f;
+    alternate-background-color: #243650;
+    color: #e8eef8;
+    border: 1px solid #32455f;
+    border-radius: 8px;
+    selection-background-color: #2563eb;
+    selection-color: #ffffff;
+    font-size: 11pt;
+}
+
+QTableWidget#historyTableWidget::item {
+    padding: 6px;
+}
+
+/* Column headers */
+
+QTableWidget#historyTableWidget QHeaderView::section {
+    background-color: #293c56;
+    color: #e8eef8;
+    border: none;
+    border-right: 1px solid #40536d;
+    padding: 8px;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+QTableWidget#historyTableWidget QTableCornerButton::section {
+    background-color: #293c56;
+    border: none;
+}
