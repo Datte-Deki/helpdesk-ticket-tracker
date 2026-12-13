@@ -59,7 +59,7 @@ window = loader.load(str(BASE_DIR / "main_window.ui"))
 if window is None:
     raise RuntimeError(loader.errorString())
 
-icon_path = BASE_DIR / "assets" / "icons" / "ticket.svg"
+icon_path = BASE_DIR / "assets" / "icons" / "app_icon.ico"
 
 app.setWindowIcon(QIcon(str(icon_path)))
 window.setWindowIcon(QIcon(str(icon_path)))
