@@ -23,3 +23,6 @@ Thumbs.db
 # Learning and old versions
 learning/
 legacy/
+
+build/
+dist/

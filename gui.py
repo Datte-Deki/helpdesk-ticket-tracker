@@ -1,8 +1,13 @@
 import sys
+
 import sqlite3
 
 from pathlib import Path
+
 from PySide6.QtGui import QColor, QBrush, QIcon
+
+from PySide6.QtCore import QDir
+
 from PySide6.QtWidgets import (
     QApplication, 
     QTableWidget, 
@@ -18,20 +23,27 @@ from PySide6.QtWidgets import (
     QLineEdit
 )
 from PySide6.QtUiTools import QUiLoader
+
+from db_setup import initialize_database
+
 from database import (
 get_all_tickets,
 get_ticket_by_id,
 get_all_ticket_history,
 update_ticket_status_with_history,
 get_ticket_history,
-insert_ticket
+insert_ticket,
+get_runtime_db_path
 )
-
 
 
 BASE_DIR = Path(__file__).resolve().parent
 
+initialize_database(get_runtime_db_path())
+
 app = QApplication([])
+
+QDir.setCurrent(str(BASE_DIR))
 
 #Load Theme
 qss_path = BASE_DIR / "styles" / "dark.qss"
@@ -39,15 +51,20 @@ app.setStyleSheet(qss_path.read_text(encoding="utf-8"))
 
 
 loader = QUiLoader()
+
+loader.setWorkingDirectory(QDir(str(BASE_DIR)))
+
 window = loader.load(str(BASE_DIR / "main_window.ui"))
+
+if window is None:
+    raise RuntimeError(loader.errorString())
 
 icon_path = BASE_DIR / "assets" / "icons" / "ticket.svg"
 
 app.setWindowIcon(QIcon(str(icon_path)))
 window.setWindowIcon(QIcon(str(icon_path)))
 
-if window is None:
-    raise RuntimeError(loader.errorString())
+
 
 
 

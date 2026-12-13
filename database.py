@@ -1,17 +1,45 @@
 import sqlite3
-
+import os
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
 
-def get_connection(db_path="helpdesk.db"):
-    full_path = BASE_DIR / db_path
-    if not full_path.is_file():
-        raise FileNotFoundError(f"Database not found: {full_path}")
-    connection = sqlite3.connect(full_path)
+def get_data_dir():
+    base_dir = Path(os.environ["LOCALAPPDATA"])
+    return base_dir / "ITHelpdeskTracker"
+
+def get_app_db_path():
+    data_dir = get_data_dir()
+
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    return data_dir / "helpdesk.db"
+
+def get_runtime_db_path():
+    if getattr(sys, "frozen", False):
+        return get_app_db_path()
+
+    return BASE_DIR / "helpdesk.db"
+
+
+def get_connection(db_path=None):
+    if db_path is None:
+        db_path = get_runtime_db_path()
+
+    db_path = Path(db_path)
+
+    if not db_path.is_absolute():
+        db_path = BASE_DIR / db_path
+
+    if not db_path.is_file():
+        raise FileNotFoundError(f"Database not found: {db_path}")
+    
+    connection = sqlite3.connect(db_path)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
+    
     return connection
 
 def get_all_tickets():
@@ -38,6 +66,7 @@ def insert_ticket(issue, priority):
         return ticket_id
     finally:
         connection.close()
+
     
     
 
@@ -56,7 +85,7 @@ def get_ticket_by_id(ticket_id):
         connection.close()
     
     
-def update_ticket_status_with_history(ticket_id, new_status, db_path="helpdesk.db"):
+def update_ticket_status_with_history(ticket_id, new_status, db_path=None):
     new_status = new_status.strip().lower()
     allowed_statuses=["open","in progress", "closed"]
     if new_status not in allowed_statuses:
@@ -107,7 +136,7 @@ def get_ticket_history(ticket_id):
     finally:
         connection.close()
 
-def get_all_ticket_history(db_path="helpdesk.db"):
+def get_all_ticket_history(db_path=None):
     connection = get_connection(db_path)
     try:
         cursor = connection.execute(
