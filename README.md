@@ -4,6 +4,21 @@ A desktop application built with Python, PySide6, and SQLite for managing IT sup
 
 The application allows users to create tickets, track their status, search and filter requests, and review the history of status changes.
 
+## Download for Windows
+
+Download the latest Windows release:
+
+[Download IT Helpdesk Tracker](https://github.com/Datte-Deki/helpdesk-ticket-tracker/releases/latest)
+
+### How to run
+
+1. Download the Windows ZIP archive from Releases.
+2. Extract the archive.
+3. Open the `HelpdeskTracker` folder.
+4. Run `HelpdeskTracker.exe`.
+
+No Python installation required.
+
 ## Features
 
 - **Ticket Management:** Create and view IT support tickets.
